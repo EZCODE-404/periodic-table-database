@@ -16,3 +16,8 @@ WHERE atomic_number::text = :'search'
    OR name = :'search';
 SQL
 ) || exit 1
+
+if [ -z "$result" ]; then
+  echo "I could not find that element in the database."
+  exit 0
+fi
