@@ -21,3 +21,7 @@ if [ -z "$result" ]; then
   echo "I could not find that element in the database."
   exit 0
 fi
+
+IFS='|' read -r number symbol name type mass melting boiling <<< "$result"
+
+echo "The element with atomic number $number is $name ($symbol). It's a $type, with a mass of $mass amu. $name has a melting point of $melting celsius and a boiling point of $boiling celsius."
